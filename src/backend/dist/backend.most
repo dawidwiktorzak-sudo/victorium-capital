@@ -1,0 +1,119 @@
+// Version: 1.0.0
+type Currency__878975797 = Text;
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type InvestmentId__370075124 = Nat;
+type Investment__5096695 =
+  {
+    createdAt : Timestamp__359909160;
+    description : Text;
+    expectedReturnPercent : Float;
+    id : InvestmentId__370075124;
+    minimumInvestment : Float;
+    name : Text;
+    riskLevel : RiskLevel__363760791;
+    timelineMonths : Int
+  };
+type Language__406080258 = Text;
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type PaymentId__1028426357 = PaymentId__1028686908;
+type PaymentId__1028686908 = Nat;
+type PaymentStatus__296016569 = {#Overdue; #Pending; #Received};
+type Payment__149302498 =
+  {
+    amount : Nat;
+    date : Timestamp__131386122;
+    id : PaymentId__1028426357;
+    propertyId : PropertyId__467513206;
+    status : PaymentStatus__296016569;
+    tenantId : TenantId__816204518
+  };
+type PropertyId__421252593 = Nat;
+type PropertyId__467513206 = PropertyId__421252593;
+type PropertyId__632527428 = PropertyId__421252593;
+type PropertyId__831395254 = PropertyId__421252593;
+type PropertyStatus__857618431 = {#Occupied; #Vacant};
+type Property__615325142 =
+  {
+    address : Text;
+    id : PropertyId__831395254;
+    monthlyRent : Nat;
+    name : Text;
+    status : PropertyStatus__857618431;
+    tenantId : ?TenantId__548520947
+  };
+type RiskLevel__363760791 = {#High; #Low; #Medium};
+type Set__532252804<T> = Set__710576254<T>;
+type Set__710576254<T> =
+  {var root : Node__92254746<T>; var size : Nat__490723111};
+type SiteContent__907549631 =
+  {
+    aboutSubtext : Text;
+    aboutTitle : Text;
+    founderBody : Text;
+    founderDate : Text;
+    founderHasVideo : Bool;
+    founderMarketCommentary : Text;
+    founderProjectNote : Text;
+    founderTitle : Text;
+    heroHeadline : Text;
+    heroSubtext : Text
+  };
+type TenantId__234751125 = Nat;
+type TenantId__440499210 = TenantId__234751125;
+type TenantId__548520947 = TenantId__234751125;
+type TenantId__816204518 = TenantId__234751125;
+type Tenant__173032420 =
+  {
+    active : Bool;
+    email : Text;
+    id : TenantId__440499210;
+    moveInDate : Timestamp__67576490;
+    name : Text;
+    phone : Text;
+    propertyId : PropertyId__632527428
+  };
+type Timestamp__131386122 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__359909160 = Timestamp__301639476;
+type Timestamp__67576490 = Timestamp__301639476;
+type UserSettings__431850942 =
+  {currency : Currency__878975797; language : Language__406080258};
+actor {
+  stable adminsState :
+    {admins : Set__532252804<Principal>; var initialized : Bool};
+  stable investmentsState :
+    {var nextId : Nat; projects : List__415060402<Investment__5096695>};
+  stable paymentState :
+    {var nextId : Nat; payments : List__415060402<Payment__149302498>};
+  stable propertyState :
+    {var nextId : Nat; properties : List__415060402<Property__615325142>};
+  stable settingsState :
+    {settings : Map__605269027<Principal, UserSettings__431850942>};
+  stable siteContentState : {var content : SiteContent__907549631};
+  stable tenantState :
+    {var nextId : Nat; tenants : List__415060402<Tenant__173032420>}
+};

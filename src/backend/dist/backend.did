@@ -1,0 +1,345 @@
+type UserSettings = 
+ record {
+   currency: Currency;
+   language: Language;
+ };
+type UpdateTenantInput = 
+ record {
+   email: text;
+   id: TenantId;
+   moveInDate: Timestamp;
+   name: text;
+   phone: text;
+   propertyId: PropertyId;
+ };
+type UpdatePropertyInput = 
+ record {
+   address: text;
+   id: PropertyId;
+   monthlyRent: nat;
+   name: text;
+   status: PropertyStatus;
+   tenantId: opt TenantId;
+ };
+type UpdateInvestmentInput = 
+ record {
+   description: opt text;
+   expectedReturnPercent: opt float64;
+   id: InvestmentId;
+   minimumInvestment: opt float64;
+   name: opt text;
+   riskLevel: opt RiskLevel;
+   timelineMonths: opt int;
+ };
+type Timestamp = int;
+type TenantId = nat;
+type Tenant = 
+ record {
+   active: bool;
+   email: text;
+   id: TenantId;
+   moveInDate: Timestamp;
+   name: text;
+   phone: text;
+   propertyId: PropertyId;
+ };
+type SiteContentInput = 
+ record {
+   aboutSubtext: opt text;
+   aboutTitle: opt text;
+   founderBody: opt text;
+   founderDate: opt text;
+   founderHasVideo: opt bool;
+   founderMarketCommentary: opt text;
+   founderProjectNote: opt text;
+   founderTitle: opt text;
+   heroHeadline: opt text;
+   heroSubtext: opt text;
+ };
+type SiteContent = 
+ record {
+   aboutSubtext: text;
+   aboutTitle: text;
+   founderBody: text;
+   founderDate: text;
+   founderHasVideo: bool;
+   founderMarketCommentary: text;
+   founderProjectNote: text;
+   founderTitle: text;
+   heroHeadline: text;
+   heroSubtext: text;
+ };
+type RiskLevel = 
+ variant {
+   High;
+   Low;
+   Medium;
+ };
+type PropertyStatus = 
+ variant {
+   Occupied;
+   Vacant;
+ };
+type PropertyRevenue = 
+ record {
+   propertyId: PropertyId;
+   propertyName: text;
+   revenue: nat;
+ };
+type PropertyId = nat;
+type Property = 
+ record {
+   address: text;
+   id: PropertyId;
+   monthlyRent: nat;
+   name: text;
+   status: PropertyStatus;
+   tenantId: opt TenantId;
+ };
+type PortfolioMetrics = 
+ record {
+   averagePortfolioYield: float64;
+   currencyAllocation: CurrencyAllocation;
+   monthlyNetCashFlow: float64;
+   netAssetValue: float64;
+   totalDebt: float64;
+   totalEquity: float64;
+   totalPortfolioValue: float64;
+   ytdNetIncome: float64;
+ };
+type PipelineStage = 
+ variant {
+   ActiveRenovation;
+   ExitCandidate;
+   PlannedPipeline;
+   Stabilized;
+   UnderAcquisition;
+   UnderConstruction;
+ };
+type PipelineProject = 
+ record {
+   capitalRequired: float64;
+   currentProgress: nat;
+   description: text;
+   expectedCompletion: text;
+   expectedROI: float64;
+   id: nat;
+   location: text;
+   name: text;
+   stage: PipelineStage;
+ };
+type PerformanceMetrics = 
+ record {
+   appreciationSinceAcquisition: float64;
+   cashOnCashReturn: float64;
+   dscr: float64;
+   equityCreated: float64;
+   equityMultiple: float64;
+   grossYield: float64;
+   ltv: float64;
+   netYield: float64;
+   portfolioIRR: float64;
+ };
+type PaymentStatus = 
+ variant {
+   Overdue;
+   Pending;
+   Received;
+ };
+type PaymentId = nat;
+type Payment = 
+ record {
+   amount: nat;
+   date: Timestamp;
+   id: PaymentId;
+   propertyId: PropertyId;
+   status: PaymentStatus;
+   tenantId: TenantId;
+ };
+type OverduePayment = 
+ record {
+   amount: nat;
+   date: int;
+   paymentId: nat;
+   propertyId: PropertyId;
+   tenantId: nat;
+ };
+type MonthlyRevenueTrend = 
+ record {
+   month: nat;
+   revenue: nat;
+   year: int;
+ };
+type MonthlyOccupancyTrend = 
+ record {
+   month: nat;
+   occupancyRate: float64;
+   year: int;
+ };
+type Language = text;
+type InvestorCapital = 
+ record {
+   capitalReturned: float64;
+   currentEquity: float64;
+   distributionsPaid: float64;
+   distributionsPending: float64;
+   nextDistributionDate: text;
+   ownershipPercentage: float64;
+   preferredReturnAccrued: float64;
+   projectedAnnualPayout: float64;
+   totalCapitalInvested: float64;
+ };
+type InvestmentId = nat;
+type Investment = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   expectedReturnPercent: float64;
+   id: InvestmentId;
+   minimumInvestment: float64;
+   name: text;
+   riskLevel: RiskLevel;
+   timelineMonths: int;
+ };
+type GeographicExposure = 
+ record {
+   country: text;
+   currency: text;
+   equity: float64;
+   income: float64;
+   portfolioValuePercent: float64;
+ };
+type FounderUpdate = 
+ record {
+   body: text;
+   date: text;
+   hasVideo: bool;
+   marketCommentary: text;
+   projectNote: text;
+   title: text;
+ };
+type DistributionStatus = 
+ variant {
+   Paid;
+   Pending;
+   Scheduled;
+ };
+type Distribution = 
+ record {
+   amount: float64;
+   date: text;
+   description: text;
+   id: nat;
+   status: DistributionStatus;
+ };
+type CurrencyAllocation = 
+ record {
+   eur: float64;
+   isk: float64;
+   usd: float64;
+ };
+type Currency = text;
+type BusinessMetrics = 
+ record {
+   monthlyRevenue: nat;
+   occupancyRate: float64;
+   outstandingReceivables: nat;
+   overduePayments: vec OverduePayment;
+   ytdRevenue: nat;
+ };
+type AddTenantInput = 
+ record {
+   email: text;
+   moveInDate: Timestamp;
+   name: text;
+   phone: text;
+   propertyId: PropertyId;
+ };
+type AddPropertyInput = 
+ record {
+   address: text;
+   monthlyRent: nat;
+   name: text;
+ };
+type AddPaymentInput = 
+ record {
+   amount: nat;
+   date: Timestamp;
+   propertyId: PropertyId;
+   status: PaymentStatus;
+   tenantId: TenantId;
+ };
+type AddInvestmentInput = 
+ record {
+   description: text;
+   expectedReturnPercent: float64;
+   minimumInvestment: float64;
+   name: text;
+   riskLevel: RiskLevel;
+   timelineMonths: int;
+ };
+service : {
+  addAdmin: ("principal": principal) -> (variant {
+                                           err: text;
+                                           ok;
+                                         });
+  addInvestment: (input: AddInvestmentInput) ->
+   (variant {
+      err: text;
+      ok: Investment;
+    });
+  addPayment: (input: AddPaymentInput) -> (Payment);
+  addProperty: (input: AddPropertyInput) -> (Property);
+  addTenant: (input: AddTenantInput) -> (Tenant);
+  deactivateTenant: (id: TenantId) -> (opt Tenant);
+  getFounderUpdate: () -> (opt FounderUpdate) query;
+  getGeographicExposure: () -> (vec GeographicExposure) query;
+  getInvestment: (id: InvestmentId) -> (opt Investment) query;
+  getInvestorCapital: () -> (InvestorCapital) query;
+  getMetrics: () -> (BusinessMetrics) query;
+  getMonthlyRevenueTrend: () -> (vec MonthlyRevenueTrend) query;
+  getOccupancyTrend: () -> (vec MonthlyOccupancyTrend) query;
+  getPerformanceMetrics: () -> (PerformanceMetrics) query;
+  getPortfolioMetrics: () -> (PortfolioMetrics) query;
+  getProperty: (id: PropertyId) -> (opt Property) query;
+  getRevenueByProperty: () -> (vec PropertyRevenue) query;
+  getSiteContent: () -> (SiteContent) query;
+  getTenant: (id: TenantId) -> (opt Tenant) query;
+  getUserSettings: () -> (opt UserSettings) query;
+  initAdmins: () -> (variant {
+                       err: text;
+                       ok;
+                     });
+  isAdmin: () -> (bool) query;
+  listAdmins: () -> (variant {
+                       err: text;
+                       ok: vec principal;
+                     }) query;
+  listDistributions: () -> (vec Distribution) query;
+  listInvestments: () -> (vec Investment) query;
+  listPayments: () -> (vec Payment) query;
+  listPaymentsByProperty: (propertyId: PropertyId) -> (vec Payment) query;
+  listPaymentsByTenant: (tenantId: TenantId) -> (vec Payment) query;
+  listPipelineProjects: () -> (vec PipelineProject) query;
+  listProperties: () -> (vec Property) query;
+  listTenants: () -> (vec Tenant) query;
+  removeAdmin: ("principal": principal) -> (variant {
+                                              err: text;
+                                              ok;
+                                            });
+  removeInvestment: (id: InvestmentId) -> (variant {
+                                             err: text;
+                                             ok: bool;
+                                           });
+  updateInvestment: (id: InvestmentId, input: UpdateInvestmentInput) ->
+   (variant {
+      err: text;
+      ok: opt Investment;
+    });
+  updatePaymentStatus: (id: PaymentId, status: PaymentStatus) ->
+   (opt Payment);
+  updateProperty: (input: UpdatePropertyInput) -> (opt Property);
+  updateSiteContent: (input: SiteContentInput) -> (bool);
+  updateTenant: (input: UpdateTenantInput) -> (opt Tenant);
+  updateUserSettings: (settings: UserSettings) -> ();
+}

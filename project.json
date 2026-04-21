@@ -1,0 +1,27 @@
+{
+  "overview": "Victorium Capital Investment Operating System — a premium institutional-grade platform for portfolio management and investor access, featuring a dark gold aesthetic inspired by Arvion Construction, comprehensive KPI dashboards, admin CMS for non-technical content editing, investor portal with role-based access, and full multi-currency/multilingual support.",
+  "features": [
+    "Arvion-inspired dark gold visual redesign with glassmorphism cards and gold decorators",
+    "Admin CMS for editing founder updates, hero content, and narrative texts without code",
+    "Executive dashboard with 10 institutional KPIs (portfolio value, equity, NAV, yield)",
+    "Investor portal with admin/investor mode switching and access control",
+    "Project pipeline tracker with 6 lifecycle stages",
+    "Distributions module with history and downloadable statements",
+    "Geographic exposure panel for Iceland, Panama, and Portugal/Madeira",
+    "Scenario analysis with base/conservative/optimistic/stress projections",
+    "Polish/English translation and USD/EUR/ISK/PLN currency switching",
+    "Manageable admin list with principal-based access control"
+  ],
+  "category": "finance-investment",
+  "tags": [
+    "investment",
+    "portfolio-management",
+    "real-estate",
+    "institutional-dashboard",
+    "admin-cms",
+    "dark-theme",
+    "multi-currency",
+    "multilingual"
+  ],
+  "last_updated": "2026-04-14T14:02:25.778Z"
+}

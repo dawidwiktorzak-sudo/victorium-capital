@@ -1,0 +1,523 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Lora";
+  src: url("/assets/fonts/Lora.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "General Sans";
+    --font-body: "Lora";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.5rem;
+
+    /* Dark mode (default): dark charcoal — NOT pure black */
+    --background: 0.1 0.003 60;
+    --foreground: 0.95 0 0;
+
+    /* Card: slightly lighter than page background */
+    --card: 0.15 0.003 60;
+    --card-foreground: 0.93 0 0;
+
+    /* Popovers: elevated surface */
+    --popover: 0.155 0.003 60;
+    --popover-foreground: 0.93 0 0;
+
+    /* Victorium gold — exact #C4A84A */
+    --primary: 0.675 0.115 62;
+    --primary-foreground: 0.09 0 0;
+
+    --secondary: 0.155 0.003 60;
+    --secondary-foreground: 0.89 0 0;
+
+    /* Muted — readable medium grey (NOT faded) */
+    --muted: 0.18 0.002 60;
+    --muted-foreground: 0.62 0 0;
+
+    /* Gold accent */
+    --accent: 0.675 0.115 62;
+    --accent-foreground: 0.09 0 0;
+
+    --destructive: 0.58 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --success: 0.62 0.18 145;
+    --success-foreground: 0.98 0 0;
+
+    --warning: 0.68 0.17 70;
+    --warning-foreground: 0.11 0 0;
+
+    /* Borders — subtle, visible */
+    --border: 0.675 0.115 62;
+    --input: 0.15 0.003 60;
+    --ring: 0.675 0.115 62;
+
+    /* Standardized semantic chart colors */
+    --chart-1: 0.675 0.115 62; /* gold — portfolio highlight */
+    --chart-2: 0.55 0.15 250; /* blue — neutral/baseline */
+    --chart-3: 0.62 0.18 145; /* green — positive */
+    --chart-4: 0.58 0.22 22; /* red — negative */
+    --chart-5: 0.55 0 0; /* grey — secondary data */
+
+    /* Chart text — readable in dark mode */
+    --chart-text: 0.65 0 0;
+
+    /* Sidebar — slightly darker than main bg */
+    --sidebar: 0.08 0.002 60;
+    --sidebar-background: oklch(0.08 0.002 60);
+    --sidebar-foreground: 0.89 0 0;
+    --sidebar-primary: 0.675 0.115 62;
+    --sidebar-primary-foreground: 0.09 0 0;
+    --sidebar-accent: 0.15 0.003 60;
+    --sidebar-accent-foreground: 0.89 0 0;
+    --sidebar-border: 0.15 0.003 60;
+    --sidebar-ring: 0.675 0.115 62;
+  }
+
+  .dark {
+    --background: 0.1 0.003 60;
+    --foreground: 0.95 0 0;
+    --card: 0.15 0.003 60;
+    --card-foreground: 0.93 0 0;
+    --popover: 0.155 0.003 60;
+    --popover-foreground: 0.93 0 0;
+    --primary: 0.675 0.115 62;
+    --primary-foreground: 0.09 0 0;
+    --secondary: 0.155 0.003 60;
+    --secondary-foreground: 0.89 0 0;
+    --muted: 0.18 0.002 60;
+    --muted-foreground: 0.62 0 0;
+    --accent: 0.675 0.115 62;
+    --accent-foreground: 0.09 0 0;
+    --destructive: 0.58 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.675 0.115 62;
+    --input: 0.15 0.003 60;
+    --ring: 0.675 0.115 62;
+    --chart-1: 0.675 0.115 62;
+    --chart-2: 0.55 0.15 250;
+    --chart-3: 0.62 0.18 145;
+    --chart-4: 0.58 0.22 22;
+    --chart-5: 0.55 0 0;
+    --chart-text: 0.65 0 0;
+    --sidebar: 0.08 0.002 60;
+    --sidebar-background: oklch(0.08 0.002 60);
+    --sidebar-foreground: 0.89 0 0;
+    --sidebar-primary: 0.675 0.115 62;
+    --sidebar-primary-foreground: 0.09 0 0;
+    --sidebar-accent: 0.15 0.003 60;
+    --sidebar-accent-foreground: 0.89 0 0;
+    --sidebar-border: 0.15 0.003 60;
+    --sidebar-ring: 0.675 0.115 62;
+  }
+
+  /* ── Light mode — soft warm off-white, high contrast ── */
+  .light {
+    color-scheme: light;
+
+    /* Soft off-white background — NOT bright white */
+    --background: 0.955 0.005 60;
+    /* Near-black foreground for maximum contrast */
+    --foreground: 0.1 0 0;
+
+    /* Card: slightly darker than page background */
+    --card: 0.93 0.005 60;
+    --card-foreground: 0.1 0 0;
+
+    --popover: 0.96 0.003 60;
+    --popover-foreground: 0.1 0 0;
+
+    /* Gold slightly darkened for light bg readability */
+    --primary: 0.52 0.12 62;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.9 0.004 60;
+    --secondary-foreground: 0.1 0 0;
+
+    /* Muted — strong enough to read, not faded */
+    --muted: 0.9 0.004 60;
+    --muted-foreground: 0.35 0 0;
+
+    --accent: 0.52 0.12 62;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.52 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --success: 0.45 0.18 145;
+    --success-foreground: 0.98 0 0;
+
+    --warning: 0.52 0.17 70;
+    --warning-foreground: 0.1 0 0;
+
+    /* Light mode borders: visible but subtle */
+    --border: 0.82 0.01 60;
+    --input: 0.9 0.004 60;
+    --ring: 0.52 0.12 62;
+
+    --chart-1: 0.52 0.115 62;
+    --chart-2: 0.38 0.15 250;
+    --chart-3: 0.42 0.18 145;
+    --chart-4: 0.45 0.22 22;
+    --chart-5: 0.38 0 0;
+
+    /* Chart text — clearly visible on light bg */
+    --chart-text: 0.25 0 0;
+
+    --sidebar: 0.9 0.004 60;
+    --sidebar-background: oklch(0.9 0.004 60);
+    --sidebar-foreground: 0.1 0 0;
+    --sidebar-primary: 0.52 0.12 62;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.84 0.006 60;
+    --sidebar-accent-foreground: 0.1 0 0;
+    --sidebar-border: 0.82 0.01 60;
+    --sidebar-ring: 0.52 0.12 62;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border) / 0.25);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--border) / 0.45);
+  }
+}
+
+@layer utilities {
+  /* ── Transitions ─────────────────────────────────────────── */
+  .transition-smooth {
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .transition-colors-fast {
+    transition: color 0.15s ease, background-color 0.15s ease, border-color
+      0.15s ease;
+  }
+
+  /* ── Font utilities ──────────────────────────────────────── */
+  .font-display {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  }
+  .font-body {
+    font-family: var(--font-body), ui-serif, Georgia, serif;
+  }
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Color shorthands ────────────────────────────────────── */
+  .text-gold {
+    color: oklch(var(--accent));
+  }
+  .bg-gold {
+    background-color: oklch(var(--accent));
+    color: oklch(var(--accent-foreground));
+  }
+
+  /* ── Card styles ─────────────────────────────────────────── */
+  .card-elevated {
+    background: oklch(var(--card));
+    border: 1px solid oklch(var(--border) / 0.2);
+    box-shadow: 0 2px 8px oklch(0.04 0 0 / 0.4);
+  }
+  .light .card-elevated {
+    border: 1px solid oklch(0.82 0.01 60);
+    box-shadow: 0 1px 4px oklch(0 0 0 / 0.07);
+  }
+  .gold-border {
+    border: 1px solid oklch(var(--accent) / 0.2);
+  }
+
+  /* ── Glassmorphism card ──────────────────────────────────── */
+  .glass-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: oklch(var(--card) / 0.7);
+    color: oklch(var(--foreground));
+    border: 1px solid oklch(var(--accent) / 0.18);
+    border-radius: 0.75rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .glass-card:hover {
+    background: oklch(var(--card) / 0.85);
+    border-color: oklch(var(--accent) / 0.3);
+  }
+  .light .glass-card {
+    background: oklch(0.97 0.002 60 / 0.95);
+    border: 1px solid oklch(0.82 0.01 60);
+    box-shadow: 0 1px 4px oklch(0 0 0 / 0.07);
+  }
+  .light .glass-card:hover {
+    background: oklch(0.98 0.002 60);
+    border-color: oklch(0.52 0.12 62 / 0.4);
+    box-shadow: 0 4px 16px oklch(0 0 0 / 0.09);
+  }
+
+  /* ── Section Header (flanking gold lines) ────────────────── */
+  .section-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: oklch(var(--foreground));
+  }
+  .section-header::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      oklch(var(--accent) / 0.4) 100%
+    );
+  }
+  .section-header::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      to left,
+      transparent 0%,
+      oklch(var(--accent) / 0.4) 100%
+    );
+  }
+  .light .section-header {
+    color: oklch(0.1 0 0);
+  }
+  .light .section-header::before {
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      oklch(0.52 0.12 62 / 0.45) 100%
+    );
+  }
+  .light .section-header::after {
+    background: linear-gradient(
+      to left,
+      transparent 0%,
+      oklch(0.52 0.12 62 / 0.45) 100%
+    );
+  }
+
+  /* ── KPI Stats Strip ─────────────────────────────────────── */
+  .stats-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0.375rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats-strip::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      oklch(var(--accent) / 0.55),
+      oklch(var(--accent) / 0.1)
+    );
+  }
+  .stats-strip-value {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 2.5vw, 3rem);
+    font-variant-numeric: tabular-nums;
+    color: oklch(var(--accent));
+    line-height: 1;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .stats-strip-value--white {
+    color: oklch(var(--foreground));
+  }
+  .stats-strip-label {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: oklch(var(--muted-foreground));
+  }
+  /* Light mode: high contrast KPI values */
+  .light .stats-strip-value {
+    color: oklch(0.4 0.12 62);
+  }
+  .light .stats-strip-value--white {
+    color: oklch(0.1 0 0);
+  }
+  .light .stats-strip-label {
+    color: oklch(0.35 0 0);
+  }
+
+  /* ── KPI number (compact inline) ────────────────────────── */
+  .kpi-number {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .brand-heading {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+
+  /* ── Gold Button ─────────────────────────────────────────── */
+  .btn-gold {
+    background: transparent;
+    border: 1px solid oklch(var(--accent) / 0.6);
+    color: oklch(var(--accent));
+    padding: 0.625rem 1.25rem;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 0.375rem;
+  }
+  .btn-gold:hover {
+    background: oklch(var(--accent) / 0.1);
+    border-color: oklch(var(--accent));
+  }
+  .btn-gold:active {
+    background: oklch(var(--accent) / 0.16);
+  }
+  .btn-gold:focus-visible {
+    outline: 2px solid oklch(var(--accent) / 0.5);
+    outline-offset: 2px;
+  }
+  .light .btn-gold {
+    border-color: oklch(0.52 0.12 62 / 0.6);
+    color: oklch(0.42 0.12 62);
+  }
+
+  /* ── Gold Badge ──────────────────────────────────────────── */
+  .badge-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3125rem 0.75rem;
+    background: oklch(var(--accent) / 0.1);
+    border: 1px solid oklch(var(--accent) / 0.28);
+    border-radius: 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: oklch(var(--accent));
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  }
+  .light .badge-gold {
+    color: oklch(0.42 0.12 62);
+  }
+
+  /* ── Progress bar ────────────────────────────────────────── */
+  .progress-gold {
+    height: 3px;
+    background: oklch(var(--muted));
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-gold-fill {
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      oklch(var(--accent) / 0.75),
+      oklch(var(--accent))
+    );
+    border-radius: 2px;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Reduced motion ──────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .transition-smooth,
+    .transition-colors-fast,
+    .glass-card {
+      transition: none;
+    }
+    .progress-gold-fill {
+      transition: none;
+    }
+  }
+
+  /* ── Light mode global contrast overrides ────────────────── */
+  .light tr {
+    border-color: oklch(0.82 0.01 60 / 0.7);
+  }
+  .light h1,
+  .light h2,
+  .light h3,
+  .light h4,
+  .light h5,
+  .light h6 {
+    color: oklch(0.1 0 0);
+  }
+  .light .text-muted-foreground {
+    color: oklch(0.35 0 0) !important;
+  }
+  .light .text-foreground {
+    color: oklch(0.1 0 0);
+  }
+  /* Ensure secondary/subtitle text is readable */
+  .light p,
+  .light span:not([class*="text-gold"]):not([class*="badge"]) {
+    color: inherit;
+  }
+}
